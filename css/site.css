@@ -1,0 +1,243 @@
+@font-face {
+  font-family: "Let Her Go";
+  src: url("/fonts/LetHerGo-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --font-body: "Let Her Go", Georgia, serif;
+  --font-name: var(--font-body);
+  --font-menu: var(--font-body);
+  --name-weight: 400;
+  --paper: #f6f5f3;
+  --key-height: clamp(3rem, min(11.55svh, 7vw), 6rem);
+  --keyboard: clamp(8.5rem, 19vw, 18rem);
+  --key-travel: min(3vw, 2.75rem);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--paper);
+  font-family: var(--font-body);
+  color: #000;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  grid-template-columns: var(--keyboard) minmax(0, 1fr);
+  align-items: center;
+}
+
+main {
+  align-self: start;
+  text-align: left;
+  padding-inline: min(10vw, 10rem) min(7vw, 7rem);
+}
+
+main.home {
+  align-self: center;
+}
+
+.prose, .name-block {
+  max-width: 54ch;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  text-align: left;
+  font: clamp(1.8125rem, 2.6vw, 2.375rem)/1.5 var(--font-body);
+  overflow-wrap: anywhere;
+}
+
+.prose {
+  font-size: clamp(1.95rem, 2.8vw, 2.5625rem);
+  padding-block: clamp(5rem, 15svh, 10rem) 3rem;
+}
+.prose p { margin: 0; }
+.prose p + p { margin-top: 1em; }
+
+footer {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding: 1.25rem 5vw;
+  background: var(--paper);
+  color: #000;
+  font-size: clamp(1rem, 1.3vw, 1.25rem);
+}
+
+.profiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75em 1.5em;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.experience { margin-top: 1.5em; }
+.experience summary { cursor: pointer; }
+
+.timeline {
+  margin: 1.5em 0 0 .3em;
+  padding: 0 0 0 1.25em;
+  border-left: 1px solid;
+  list-style: none;
+  font-size: max(1.25rem, .8em);
+}
+
+.timeline li {
+  position: relative;
+  margin-bottom: 1.75em;
+}
+
+.timeline li::before {
+  content: "★";
+  position: absolute;
+  left: calc(-1.25em - .5px);
+  top: .64em;
+  transform: translate(-50%, -50%);
+  line-height: 1;
+  background: var(--paper);
+}
+
+.dates { font-size: .85em; }
+.timeline p { margin-top: .4em; }
+
+a {
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: .2em;
+}
+
+main a:hover, footer a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid; outline-offset: 3px; }
+
+h1 {
+  margin: 0;
+  font: var(--name-weight) clamp(1.85rem, 8vw, 9.2rem)/1.05 var(--font-name);
+  overflow-wrap: anywhere;
+}
+
+.home h1 span { display: block; }
+
+@media (width > 40rem) {
+  .name-block { container-type: inline-size; }
+  .home h1 { font-size: min(27cqi, 35svh); }
+}
+
+.retailers {
+  margin: .4em 0 0;
+  padding: 0;
+  list-style: none;
+  line-height: 1.7;
+}
+
+nav {
+  position: sticky;
+  align-self: start;
+  top: max(0px, 36svh - 2.5 * var(--key-height));
+  font: clamp(1rem, 1.7vw, 1.5rem)/1.2 var(--font-menu);
+}
+
+nav a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: var(--key-height);
+  padding-left: 38%;
+  background: #fff;
+  border: 1px solid;
+  border-left: none;
+  border-radius: 0 5px 5px 0;
+  margin-top: -1px;
+  margin-right: var(--extension, 0px);
+}
+
+/* Black keys stay fixed over the white-key seams. */
+nav .with-black-key::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 100%;
+  left: 0;
+  transform: translateY(-50%);
+  width: calc(var(--keyboard) * .46);
+  height: calc(var(--key-height) * .46);
+  border-radius: 0 3px 3px 0;
+  background: currentColor;
+  pointer-events: none;
+}
+
+nav a[aria-current="page"]:not([href="/"]),
+nav a:is(:hover, :focus-visible, :active) {
+  --extension: calc(-1 * var(--key-travel));
+}
+
+nav a:focus-visible {
+  outline: 2px solid;
+  outline-offset: -5px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  nav a { transition: margin-right 110ms ease-out, margin-bottom 110ms ease-out; }
+}
+
+@media (40rem < width <= 50rem) {
+  nav a.library {
+    font-size: .88rem;
+    padding-left: 20%;
+  }
+}
+
+/* On phones, the keys hang from the top and extend downwards. */
+@media (max-width: 40rem) {
+  :root {
+    --key-height: clamp(12rem, 25svh, 14rem);
+    --key-travel: 1rem;
+  }
+
+  body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+  }
+
+  nav {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: var(--key-height);
+    width: min(100%, 22rem);
+    justify-self: center;
+  }
+
+  nav a {
+    margin: 0 0 var(--extension, 0px);
+    padding: calc(var(--key-height) * .42) 0 0;
+    border: 1px solid;
+    border-top: none;
+    border-radius: 0 0 5px 5px;
+  }
+
+  nav a + a { margin-left: -1px; }
+  nav a span { writing-mode: vertical-rl; }
+
+  nav .with-black-key::after {
+    top: 0;
+    left: 100%;
+    transform: translateX(-50%);
+    width: 46%;
+    height: calc(var(--key-height) * .42);
+    border-radius: 0 0 3px 3px;
+  }
+
+  main { padding-inline: 5vw; }
+  .prose { padding: 3rem .25rem 2rem; }
+  main.home { padding: 2rem var(--key-travel); }
+  .name-block { padding: 0; }
+  .home h1 { font-size: 26vw; line-height: 1; }
+}
