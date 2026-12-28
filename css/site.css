@@ -190,7 +190,6 @@ nav a {
   background: #f6f5f3;
   border: 1px solid;
   border-left: none;
-  border-radius: 0 5px 5px 0;
   margin-top: -1px;
   margin-right: var(--extension, 0px);
 }
@@ -205,7 +204,6 @@ nav .with-black-key::after {
   transform: translateY(-50%);
   width: calc(var(--keyboard) * .46);
   height: calc(var(--key-height) * .46);
-  border-radius: 0 3px 3px 0;
   background: #121212;
   pointer-events: none;
 }
@@ -260,7 +258,6 @@ nav a:focus-visible {
     padding: calc(var(--key-height) * .42) 0 0;
     border: 1px solid;
     border-top: none;
-    border-radius: 0 0 5px 5px;
   }
 
   nav a + a { margin-left: -1px; }
@@ -272,7 +269,6 @@ nav a:focus-visible {
     transform: translateX(-50%);
     width: 46%;
     height: calc(var(--key-height) * .42);
-    border-radius: 0 0 3px 3px;
   }
 
   main { padding-inline: 5vw; }
