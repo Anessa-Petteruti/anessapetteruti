@@ -12,3 +12,46 @@ links.forEach((link, index) => {
     links[(index + direction + links.length) % links.length].focus();
   });
 });
+
+// Preview on press, then follow the link once on release.
+const shortcuts = new Map();
+for (const link of links) {
+  const key = link.querySelector("sup")?.textContent.trim();
+  if (!key) continue;
+  shortcuts.set(key, link);
+  link.setAttribute("aria-keyshortcuts", key);
+}
+
+let heldLink;
+
+function clearShortcut() {
+  heldLink?.classList.remove("shortcut-held");
+  heldLink = null;
+}
+
+function canNavigate(event) {
+  return !event.defaultPrevented && !event.isComposing &&
+    !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey &&
+    !event.target.isContentEditable &&
+    !event.target.closest("input, textarea, select, [role='textbox']");
+}
+
+document.addEventListener("keydown", (event) => {
+  if (event.repeat) return;
+  clearShortcut();
+  const link = shortcuts.get(event.key);
+  if (!link || !canNavigate(event)) return;
+  event.preventDefault();
+  heldLink = link;
+  link.classList.add("shortcut-held");
+});
+
+document.addEventListener("keyup", (event) => {
+  if (!heldLink || shortcuts.get(event.key) !== heldLink) return;
+  const link = heldLink;
+  clearShortcut();
+  if (canNavigate(event)) link.click();
+});
+
+window.addEventListener("blur", clearShortcut);
+document.addEventListener("visibilitychange", clearShortcut);
