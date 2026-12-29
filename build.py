@@ -28,6 +28,9 @@ def build():
             main=indent("<main" + main.rstrip(), "  ").lstrip(),
         )
         html = EXTERNAL_LINK.sub('<a target="_blank" rel="noopener noreferrer"', html)
+        # Resolve local URLs under both a Pages project path and a custom domain.
+        prefix = "../" * len(target.parent.relative_to(ROOT).parts) or "./"
+        html = re.sub(r'(href|src)="/(?!/)', rf'\1="{prefix}', html)
         if not target.exists() or target.read_text(encoding="utf-8") != html:
             target.parent.mkdir(exist_ok=True)
             target.write_text(html, encoding="utf-8")

@@ -41,7 +41,7 @@ nav .with-black-key::after {
   pointer-events: none;
 }
 
-nav a[aria-current="page"]:not([href="/"]),
+nav a[aria-current="page"]:not(:first-child),
 nav a:is(:hover, :focus-visible, :active) {
   --extension: calc(-1 * var(--key-travel));
 }
