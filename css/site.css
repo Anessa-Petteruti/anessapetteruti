@@ -144,31 +144,21 @@ footer {
 .experience[open] summary::before { content: "−"; }
 
 .timeline {
-  margin: 1.2em 0 0 calc(var(--marker-axis) - .5px);
-  padding: 0;
-  border-left: 1px solid;
+  margin: 1.2em 0 0;
+  padding: 0 0 0 var(--text-start);
   list-style: none;
 }
 
 .timeline li {
-  position: relative;
   font-size: max(1.25rem, .8em);
-  padding-left: calc(var(--text-start) - var(--marker-axis) - .5px);
   margin-bottom: 1.75em;
 }
 
-.timeline li::before {
-  content: "";
-  width: .65em;
-  height: .65em;
-  position: absolute;
-  left: -.5px;
-  top: .64em;
-  transform: translate(-50%, -50%);
-  background: currentColor;
+.dates {
+  font-size: .85em;
+  font-style: italic;
 }
 
-.dates { font-size: .85em; }
 .timeline p { margin-top: .4em; }
 
 a {
