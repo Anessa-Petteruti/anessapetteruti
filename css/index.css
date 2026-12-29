@@ -1,0 +1,32 @@
+:root { --nav-width: max(10rem, 16vw); }
+
+nav {
+  position: sticky;
+  top: clamp(5rem, 14svh, 9rem);
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-left: var(--nav-inset);
+  font: clamp(1.125rem, 1.65vw, 1.625rem)/1.2 var(--font-menu);
+}
+
+nav a {
+  display: block;
+  white-space: nowrap;
+  line-height: clamp(2.75rem, 6svh, 4rem);
+}
+
+nav sup {
+  margin-left: .28em;
+  font-style: normal;
+  font-size: .55em;
+  line-height: 0;
+  vertical-align: .75em;
+}
+
+nav a:is(:hover, :focus-visible, [aria-current="page"]) { font-style: italic; }
+
+@media (max-width: 40rem) {
+  nav { position: static; margin-top: 5rem; }
+}

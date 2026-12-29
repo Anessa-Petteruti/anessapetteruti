@@ -1,20 +1,25 @@
-// Apply the saved palette before the stylesheet paints the page.
+// CSS follows the device unless the visitor has chosen a palette.
 (() => {
   const root = document.documentElement;
+  const system = matchMedia("(prefers-color-scheme: dark)");
   try {
-    if (localStorage.getItem("theme") === "light") root.dataset.theme = "light";
+    const saved = localStorage.getItem("theme");
+    if (saved === "light" || saved === "dark") root.dataset.theme = saved;
   } catch {
-    // Storage may be disabled. The toggle still works on this page.
+    // The toggle still works without storage.
   }
 
   document.addEventListener("DOMContentLoaded", () => {
     const button = document.querySelector(".theme-toggle");
-    button.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
+    const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : system.matches;
+    const sync = () => button.setAttribute("aria-pressed", String(isDark()));
+
+    sync();
     button.hidden = false;
+    system.addEventListener("change", sync);
     button.addEventListener("click", () => {
-      const dark = root.dataset.theme !== "dark";
-      root.dataset.theme = dark ? "dark" : "light";
-      button.setAttribute("aria-pressed", String(dark));
+      root.dataset.theme = isDark() ? "light" : "dark";
+      sync();
       try {
         localStorage.setItem("theme", root.dataset.theme);
       } catch {

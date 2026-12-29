@@ -1,0 +1,103 @@
+:root {
+  --key-height: clamp(2.75rem, min(8.7svh, 5.3vw), 4.5rem);
+  --nav-width: clamp(7.25rem, 14.25vw, 13.625rem);
+  --key-travel: min(1.5vw, 1.375rem);
+}
+
+nav sup { display: none; }
+
+nav {
+  color: #000;
+  position: sticky;
+  align-self: start;
+  top: max(76px, 36svh - 2.5 * var(--key-height));
+  font: clamp(.875rem, 1.3vw, 1.125rem)/1.2 var(--font-menu);
+}
+
+nav a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: var(--key-height);
+  padding-left: 38%;
+  background: #f6f5f3;
+  border: 1px solid;
+  border-left: none;
+  margin-top: -1px;
+  margin-right: var(--extension, 0px);
+}
+
+/* Black keys stay fixed over the white-key seams. */
+nav .with-black-key::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 100%;
+  left: 0;
+  transform: translateY(-50%);
+  width: calc(var(--nav-width) * .46);
+  height: calc(var(--key-height) * .46);
+  background: #121212;
+  pointer-events: none;
+}
+
+nav a[aria-current="page"]:not([href="/"]),
+nav a:is(:hover, :focus-visible, :active) {
+  --extension: calc(-1 * var(--key-travel));
+}
+
+nav a:focus-visible {
+  outline: 2px solid;
+  outline-offset: -5px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  nav a { transition: margin-right 110ms ease-out, margin-bottom 110ms ease-out; }
+}
+
+@media (40rem < width <= 60rem) {
+  nav a.library {
+    font-size: .88rem;
+    padding-left: 20%;
+  }
+}
+
+/* On phones, the keys hang from the top and extend downwards. */
+@media (max-width: 40rem) {
+  :root {
+    --key-height: clamp(12rem, 25svh, 14rem);
+    --key-travel: 1rem;
+  }
+
+  .theme-toggle { left: .25rem; }
+
+  nav {
+    position: static;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-template-rows: var(--key-height);
+    width: min(calc(100% - 52px), 22rem);
+    margin-left: max(0px, min(48px, 22rem + 100px - 100vw));
+    font-size: 1rem;
+    justify-self: center;
+  }
+
+  nav a {
+    margin: 0 0 var(--extension, 0px);
+    padding: calc(var(--key-height) * .42) 0 0;
+    border: 1px solid;
+    border-top: none;
+  }
+
+  nav a + a { margin-left: -1px; }
+  nav a span { writing-mode: vertical-rl; }
+
+  nav .with-black-key::after {
+    top: 0;
+    left: 100%;
+    transform: translateX(-50%);
+    width: 46%;
+    height: calc(var(--key-height) * .42);
+  }
+}

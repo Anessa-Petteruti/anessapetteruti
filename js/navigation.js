@@ -1,7 +1,7 @@
-// Tab and Enter work natively. Arrow keys also move between piano keys.
-const keys = [...document.querySelectorAll("nav a")];
+// Tab and Enter work natively. Arrow keys also move between navigation links.
+const links = [...document.querySelectorAll("nav a")];
 
-keys.forEach((link, index) => {
+links.forEach((link, index) => {
   link.addEventListener("keydown", (event) => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const horizontal = getComputedStyle(link.parentElement).display === "grid";
@@ -9,6 +9,6 @@ keys.forEach((link, index) => {
     const direction = arrows[event.key];
     if (!direction) return;
     event.preventDefault();
-    keys[(index + direction + keys.length) % keys.length].focus();
+    links[(index + direction + links.length) % links.length].focus();
   });
 });
