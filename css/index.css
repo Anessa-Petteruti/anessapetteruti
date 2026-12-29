@@ -28,5 +28,17 @@ nav sup {
 nav a:is(:hover, .shortcut-held, :focus-visible, [aria-current="page"]) { font-style: italic; }
 
 @media (max-width: 40rem) {
-  nav { position: static; margin-top: 5rem; }
+  nav {
+    position: static;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    justify-content: space-between;
+    margin-top: 5rem;
+    font-size: clamp(.875rem, 4.25vw, 1.25rem);
+    overflow-x: auto;
+    column-gap: .4em;
+    padding: 5px;
+    margin-inline: calc(var(--nav-inset) - 5px);
+  }
 }
