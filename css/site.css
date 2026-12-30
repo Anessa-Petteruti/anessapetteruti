@@ -34,18 +34,21 @@
   z-index: 2;
   top: 1.5rem;
   left: calc(var(--nav-inset) - 5px);
-  width: 44px;
   height: 44px;
-  padding: 0;
+  padding: 0 5px;
+  font: 1rem/1 var(--font-menu);
   border: none;
   background: transparent;
   color: inherit;
   cursor: pointer;
 }
 
-.theme-toggle svg { display: block; margin: auto; }
+.theme-toggle:not([hidden]) { display: flex; align-items: center; gap: .6rem; }
+.theme-toggle span { transform: translateY(7px); }
 .theme-toggle:focus-visible { outline: 2px solid currentColor; }
 
+.theme-toggle[aria-pressed="true"] .theme-light,
+.theme-toggle[aria-pressed="false"] .theme-dark,
 .theme-toggle[aria-pressed="true"] .lid-open,
 .theme-toggle[aria-pressed="false"] .lid-closed {
   display: none;
